@@ -1,0 +1,839 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>KELAS BELAJAR | Penilaian Seluruh Mata Pelajaran</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --navy: #101735;
+    --purple: #673de6;
+    --blue: #328cff;
+    --cyan: #37d5ee;
+    --yellow: #ffcf55;
+    --white: #ffffff;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    color: white;
+    background:
+        radial-gradient(circle at 15% 20%, #353078 0%, transparent 35%),
+        radial-gradient(circle at 85% 80%, #173e77 0%, transparent 35%),
+        linear-gradient(135deg, #101735, #171943 55%, #101e42);
+    overflow-x: hidden;
+}
+
+.overlay {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+/* DEKORASI LATAR */
+
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(2px);
+    opacity: .15;
+    pointer-events: none;
+}
+
+.circle.one {
+    width: 250px;
+    height: 250px;
+    background: #36c9ff;
+    top: 15%;
+    left: -100px;
+}
+
+.circle.two {
+    width: 300px;
+    height: 300px;
+    background: #a45aff;
+    bottom: 5%;
+    right: -120px;
+}
+
+/* HEADER */
+
+header {
+    width: 100%;
+    padding: 22px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+    background: rgba(12,20,49,.55);
+    backdrop-filter: blur(15px);
+    position: relative;
+    z-index: 2;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.logo {
+    width: 55px;
+    height: 55px;
+    border-radius: 17px;
+    background: linear-gradient(135deg,#35caff,#7654ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    box-shadow: 0 5px 20px #328cff55;
+}
+
+.brand h2 {
+    font-size: 25px;
+    letter-spacing: 1px;
+    font-weight: 900;
+}
+
+.brand p {
+    font-size: 20px;
+    color: #a9c7ff;
+    margin-top: 4px;
+}
+
+.year {
+    padding: 12px 20px;
+    border-radius: 30px;
+    background: rgba(255,255,255,.09);
+    border: 1px solid rgba(255,255,255,.15);
+    color: #ffe08a;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* KONTEN UTAMA */
+
+.content {
+    flex: 1;
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 45px 25px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+    position: relative;
+    z-index: 1;
+}
+
+/* BAGIAN KIRI */
+
+.intro {
+    padding: 15px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 11px 18px;
+    border-radius: 30px;
+    color: #a9f3ff;
+    background: rgba(55,213,238,.12);
+    border: 1px solid rgba(55,213,238,.3);
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.intro h1 {
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: 1.15;
+    font-weight: 900;
+    margin-bottom: 22px;
+}
+
+.intro h1 span {
+    background: linear-gradient(90deg,#45d9ff,#a68aff,#ffcf55);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.intro > p {
+    font-size: 22px;
+    line-height: 1.7;
+    color: #c6d3f3;
+    max-width: 520px;
+}
+
+.features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.feature {
+    padding: 13px 16px;
+    border-radius: 14px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.1);
+    font-size: 20px;
+}
+
+/* ILUSTRASI */
+
+.illustration {
+    margin-top: 35px;
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    align-items: center;
+}
+
+.math-item {
+    width: 75px;
+    height: 75px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    font-weight: bold;
+    animation: float 3s ease-in-out infinite;
+    box-shadow: 0 8px 25px rgba(0,0,0,.2);
+}
+
+.math-item:nth-child(1) {
+    background: linear-gradient(135deg,#348dff,#2460d6);
+}
+
+.math-item:nth-child(2) {
+    background: linear-gradient(135deg,#9c65ff,#653bd4);
+    animation-delay: .4s;
+}
+
+.math-item:nth-child(3) {
+    background: linear-gradient(135deg,#ffcf55,#f39b26);
+    color: #34254a;
+    animation-delay: .8s;
+}
+
+.math-item:nth-child(4) {
+    background: linear-gradient(135deg,#29d7c2,#139a9d);
+    animation-delay: 1.2s;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+/* KARTU LOGIN */
+
+.card {
+    width: 100%;
+    max-width: 440px;
+    margin: auto;
+    padding: 35px;
+    border-radius: 28px;
+    background: linear-gradient(
+        145deg,
+        rgba(39,55,105,.95),
+        rgba(27,34,78,.96)
+    );
+    border: 1px solid rgba(255,255,255,.17);
+    box-shadow: 0 20px 60px rgba(0,0,0,.35);
+    backdrop-filter: blur(15px);
+}
+
+.card-icon {
+    width: 75px;
+    height: 75px;
+    border-radius: 22px;
+    margin: 0 auto 20px;
+    background: linear-gradient(135deg,#39c9ff,#7255ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    box-shadow: 0 8px 25px #348dff55;
+}
+
+.card h2 {
+    text-align: center;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.card .subtitle {
+    text-align: center;
+    color: #bac9ed;
+    font-size: 20px;
+    line-height: 1.5;
+    margin-bottom: 28px;
+}
+
+.input-label {
+    display: block;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 12px;
+    color: #e2eaff;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 19px 15px;
+    border: 2px solid rgba(116,168,255,.4);
+    border-radius: 15px;
+    background: #111b42;
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    text-align: center;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    outline: none;
+    transition: .3s;
+}
+
+input::placeholder {
+    color: #7184b6;
+    font-size: 20px;
+    letter-spacing: 2px;
+}
+
+input:focus {
+    border-color: #42d7ff;
+    box-shadow: 0 0 0 4px rgba(55,213,238,.13);
+}
+
+/* TOMBOL */
+
+button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 19px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(100deg,#328cff,#7651ef);
+    color: white;
+    font-size: 23px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: 0 8px 25px rgba(50,140,255,.3);
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(50,140,255,.45);
+}
+
+button:active {
+    transform: scale(.98);
+}
+
+button:disabled {
+    background: #68738f;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* PESAN */
+
+.message {
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 20px;
+    min-height: 48px;
+    line-height: 1.4;
+}
+
+.loading {
+    color: #ffe08a;
+    background: rgba(255,207,85,.1);
+}
+
+.error {
+    color: #ff9b9b;
+    background: rgba(255,80,80,.12);
+}
+
+.success {
+    color: #75f3b5;
+    background: rgba(70,255,160,.1);
+}
+
+/* PETUNJUK */
+
+.hint {
+    text-align: center;
+    margin-top: 18px;
+    color: #aebee2;
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #aab8dc;
+    font-size: 20px;
+    border-top: 1px solid rgba(255,255,255,.1);
+    background: rgba(12,20,49,.35);
+}
+
+footer span {
+    color: #54d6ff;
+    font-weight: bold;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+
+    header {
+        padding: 18px 20px;
+    }
+
+    .content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 35px 20px;
+    }
+
+    .intro {
+        text-align: center;
+        padding: 5px;
+    }
+
+    .intro > p {
+        margin: auto;
+    }
+
+    .features {
+        justify-content: center;
+    }
+
+    .illustration {
+        margin-top: 25px;
+    }
+
+    .card {
+        max-width: 500px;
+    }
+}
+
+@media(max-width:500px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .brand h2 {
+        font-size: 23px;
+    }
+
+    .brand p {
+        font-size: 20px;
+    }
+
+    .year {
+        font-size: 20px;
+    }
+
+    .content {
+        padding: 25px 15px;
+    }
+
+    .intro h1 {
+        font-size: 40px;
+    }
+
+    .intro > p {
+        font-size: 20px;
+    }
+
+    .math-item {
+        width: 62px;
+        height: 62px;
+        font-size: 29px;
+    }
+
+    .card {
+        padding: 27px 20px;
+        border-radius: 22px;
+    }
+
+    .card h2 {
+        font-size: 25px;
+    }
+
+    input[type="text"] {
+        font-size: 25px;
+    }
+
+    button {
+        font-size: 21px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+<div class="circle one"></div>
+<div class="circle two"></div>
+
+<header>
+
+    <div class="brand">
+        <div class="logo">📚</div>
+        <div>
+            <h2>MATEMATIKA | KELAS BELAJAR</h2>
+            <p>Belajar, Berkembang, dan Berprestasi</p>
+        </div>
+    </div>
+
+    <div class="year">
+        📅 2026 / 2027
+    </div>
+
+</header>
+
+<main class="content">
+
+    <!-- BAGIAN PERKENALAN -->
+
+    <section class="intro">
+
+        <div class="tag">
+            ✨ PORTAL KELAS BELAJAR
+        </div>
+
+        <h1>
+            Saatnya Tunjukkan
+            <span>Hasil Belajarmu!</span>
+        </h1>
+
+        <p>
+            Ikuti pembelajaran dari berbagai materi.
+            Masukkan kode yang diberikan oleh guru untuk
+            memulai kegiatan pembelajaran dengan mudah,
+            tertib, dan terarah.
+        </p>
+
+        <div class="features">
+
+            <div class="feature">📚 Seluruh Materi</div>
+            <div class="feature">📝 Penilaian Pembelajaran</div>
+            <div class="feature">🏆 Raih Hasil Terbaik</div>
+
+        </div>
+
+        <div class="illustration">
+
+            <div class="math-item">📖</div>
+            <div class="math-item">🔬</div>
+            <div class="math-item">🌍</div>
+            <div class="math-item">🎨</div>
+
+        </div>
+
+    </section>
+
+    <!-- KARTU MASUK -->
+
+    <section class="card">
+
+        <div class="card-icon">🔐</div>
+
+        <h2>SIAP MENGIKUTI PEMBELAJARAN?</h2>
+
+        <p class="subtitle">
+            Masukkan kode belajar yang diberikan
+            oleh guru untuk memulai penilaian.
+        </p>
+
+        <label class="input-label" for="kodeInput">
+            KODE BELAJAR
+        </label>
+
+        <div class="input-wrapper">
+
+            <input
+                type="text"
+                id="kodeInput"
+                maxlength="8"
+                placeholder="MASUKKAN KODE"
+                autocomplete="off"
+                autocapitalize="characters"
+            >
+
+        </div>
+
+        <button id="btnMulai" onclick="cekKode()">
+            🚀 MULAI BELAJAR
+        </button>
+
+        <div class="message" id="message"></div>
+
+        <p class="hint">
+            💡 Pastikan kode belajar yang dimasukkan
+            sudah benar.
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 <span>KELAS BELAJAR</span>
+    | DIAN WIGUNA
+</footer>
+
+</div>
+
+<script>
+
+/* URL GOOGLE APPS SCRIPT */
+
+const API_URL =
+"https://script.google.com/macros/s/AKfycbz05boGvaQCPreibUbZpBKZ0WfsxYDDQWIJG9lFoi-hgF1clcctWLQogDyVEMRsDXUmLA/exec";
+
+
+/* CEK KODE */
+
+function cekKode() {
+
+    const kodeInput = document.getElementById("kodeInput");
+    const tombol = document.getElementById("btnMulai");
+    const kode = kodeInput.value.trim().toUpperCase();
+
+    if (!navigator.onLine) {
+        tampilPesan("Tidak ada koneksi internet.", "error");
+        return;
+    }
+
+    if (kode === "") {
+        tampilPesan("Silakan masukkan kode penilaian terlebih dahulu.", "error");
+        kodeInput.focus();
+        return;
+    }
+
+    // Cegah permintaan ganda
+    if (tombol.disabled) return;
+
+    tombol.disabled = true;
+    tombol.innerHTML = "⏳ MEMERIKSA KODE BELAJAR...";
+    tampilPesan("Sedang memeriksa kode penilaian...", "loading");
+
+    let selesai = false;
+    const script = document.createElement("script");
+
+    function bersihkan() {
+        selesai = true;
+
+        if (script.parentNode) {
+            script.parentNode.removeChild(script);
+        }
+
+        if (window.kbCallback) {
+            delete window.kbCallback;
+        }
+    }
+
+    const batasWaktu = setTimeout(function() {
+        if (selesai) return;
+
+        bersihkan();
+
+        tampilPesan(
+            "Server terlalu lama merespons. Silakan coba kembali.",
+            "error"
+        );
+
+        tombol.disabled = false;
+        tombol.innerHTML = "🚀 MULAI BELAJAR";
+    }, 20000);
+
+    window.kbCallback = function(data) {
+        if (selesai) return;
+
+        clearTimeout(batasWaktu);
+        bersihkan();
+
+        if (data && data.status === true && data.url) {
+
+            tampilPesan(
+                "✅ Kode benar! Selamat belajar...",
+                "success"
+            );
+
+            tombol.innerHTML = "🎉 BERHASIL!";
+
+            setTimeout(function() {
+                window.location.href = data.url;
+            }, 1000);
+
+        } else {
+
+            tampilPesan(
+                data && data.pesan
+                    ? data.pesan
+                    : "Kode penilaian tidak sesuai.",
+                "error"
+            );
+
+            tombol.disabled = false;
+            tombol.innerHTML = "🚀 MULAI BELAJAR";
+            kodeInput.focus();
+        }
+    };
+
+    script.async = true;
+
+    script.onerror = function() {
+        if (selesai) return;
+
+        clearTimeout(batasWaktu);
+        bersihkan();
+
+        tampilPesan(
+            "Gagal menghubungi server. Periksa koneksi internet atau URL Web App.",
+            "error"
+        );
+
+        tombol.disabled = false;
+        tombol.innerHTML = "🚀 MULAI BELAJAR";
+    };
+
+    script.src =
+        API_URL +
+        "?kode=" + encodeURIComponent(kode) +
+        "&t=" + Date.now();
+
+    document.head.appendChild(script);
+}
+
+
+/* TAMPIL PESAN */
+
+function tampilPesan(teks, kelas) {
+
+    const message =
+        document.getElementById("message");
+
+    message.className = `message ${kelas}`;
+
+    message.textContent = teks;
+
+}
+
+
+/* OTOMATIS HURUF KAPITAL */
+
+document
+.getElementById("kodeInput")
+.addEventListener("input", function() {
+
+    this.value = this.value.toUpperCase();
+
+});
+
+
+/* ENTER UNTUK LOGIN */
+
+document
+.getElementById("kodeInput")
+.addEventListener("keydown", function(e) {
+
+    if(e.key === "Enter") {
+        cekKode();
+    }
+
+});
+
+
+/* STATUS INTERNET */
+
+window.addEventListener("offline", function() {
+
+    tampilPesan(
+        "⚠️ Koneksi internet terputus.",
+        "error"
+    );
+
+});
+
+window.addEventListener("online", function() {
+
+    tampilPesan(
+        "✅ Koneksi internet tersambung kembali.",
+        "success"
+    );
+
+});
+
+
+/* BLOK KLIK KANAN */
+
+document.addEventListener("contextmenu", function(e) {
+
+    e.preventDefault();
+
+});
+
+
+/* BLOK SHORTCUT INSPECT SEDERHANA */
+
+document.addEventListener("keydown", function(e) {
+
+    if(
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && e.key === "I") ||
+        (e.ctrlKey && e.shiftKey && e.key === "J") ||
+        (e.ctrlKey && e.key === "U")
+    ) {
+
+        e.preventDefault();
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
