@@ -994,7 +994,27 @@ document.addEventListener("keydown", function(e) {
 });
 
 document.addEventListener("DOMContentLoaded", function() {
-    mulaiPemeriksaanNama();
+    function mulaiPemeriksaanNama() {
+    const area = document.getElementById("areaNamaSiswa");
+
+    area.innerHTML = `
+        <div class="pesan-nama">
+            AndroidBridge: ${typeof window.AndroidBridge}<br>
+            ambilNamaSiswa: ${
+                window.AndroidBridge
+                ? typeof window.AndroidBridge.ambilNamaSiswa
+                : "tidak tersedia"
+            }
+        </div>
+    `;
+
+    if (
+        window.AndroidBridge &&
+        typeof window.AndroidBridge.ambilNamaSiswa === "function"
+    ) {
+        AndroidBridge.ambilNamaSiswa();
+    }
+};
 });
 
 </script>
