@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>KELAS BELAJAR | Penilaian Seluruh Mata Pelajaran</title>
+<title>KELAS BELAJAR | Portal Pembelajaran</title>
 
 <style>
 * {
@@ -41,6 +40,8 @@ body {
     position: relative;
     overflow: hidden;
 }
+
+/* DEKORASI LATAR */
 
 .circle {
     position: absolute;
@@ -121,7 +122,7 @@ header {
     font-weight: bold;
 }
 
-/* KONTEN */
+/* KONTEN UTAMA */
 
 .content {
     flex: 1;
@@ -137,7 +138,7 @@ header {
     z-index: 1;
 }
 
-/* INTRO */
+/* BAGIAN KIRI */
 
 .intro {
     padding: 15px;
@@ -190,6 +191,8 @@ header {
     font-size: 20px;
 }
 
+/* ILUSTRASI */
+
 .illustration {
     margin-top: 35px;
     display: flex;
@@ -236,7 +239,7 @@ header {
     50% { transform: translateY(-12px); }
 }
 
-/* KARTU */
+/* KARTU LOGIN */
 
 .card {
     width: 100%;
@@ -273,7 +276,7 @@ header {
     margin-bottom: 12px;
 }
 
-.subtitle {
+.card .subtitle {
     text-align: center;
     color: #bac9ed;
     font-size: 20px;
@@ -300,10 +303,10 @@ input[type="text"] {
     border-radius: 15px;
     background: #111b42;
     color: white;
-    font-size: 24px;
+    font-size: 28px;
     font-weight: bold;
     text-align: center;
-    letter-spacing: 1px;
+    letter-spacing: 5px;
     text-transform: uppercase;
     outline: none;
     transition: .3s;
@@ -312,56 +315,12 @@ input[type="text"] {
 input::placeholder {
     color: #7184b6;
     font-size: 20px;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
 }
 
 input:focus {
     border-color: #42d7ff;
     box-shadow: 0 0 0 4px rgba(55,213,238,.13);
-}
-
-/* IDENTITAS */
-
-#identitasArea {
-    display: none;
-    margin-bottom: 25px;
-}
-
-.nama-box {
-    padding: 17px;
-    border-radius: 15px;
-    background: rgba(55,213,238,.10);
-    border: 1px solid rgba(55,213,238,.30);
-    margin-bottom: 15px;
-}
-
-.nama-label {
-    color: #a9dfff;
-    font-size: 18px;
-    margin-bottom: 7px;
-}
-
-.nama-value {
-    color: #ffffff;
-    font-size: 23px;
-    font-weight: 900;
-    line-height: 1.4;
-    overflow-wrap: anywhere;
-}
-
-.btn-ubah {
-    background: transparent;
-    border: 1px solid #52cfff;
-    color: #79e4ff;
-    padding: 11px;
-    font-size: 19px;
-    box-shadow: none;
-    margin-top: 10px;
-}
-
-.btn-ubah:hover:not(:disabled) {
-    background: rgba(55,213,238,.12);
-    transform: none;
 }
 
 /* TOMBOL */
@@ -423,6 +382,8 @@ button:disabled {
     background: rgba(70,255,160,.1);
 }
 
+/* PETUNJUK */
+
 .hint {
     text-align: center;
     margin-top: 18px;
@@ -447,9 +408,68 @@ footer span {
     font-weight: bold;
 }
 
+
+
+/* IDENTITAS SISWA */
+.area-nama-siswa {
+    margin: 0 0 24px;
+    padding: 18px;
+    border: 1px solid rgba(55,213,238,.35);
+    border-radius: 16px;
+    background: rgba(17,27,66,.75);
+}
+.area-nama-siswa .nama-label {
+    display: block;
+    color: #a9f3ff;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    letter-spacing: .5px;
+}
+.area-nama-siswa .nama-terdaftar {
+    color: #fff;
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+.area-nama-siswa input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid rgba(116,168,255,.4);
+    border-radius: 12px;
+    background: #111b42;
+    color: white;
+    font-size: 20px;
+    letter-spacing: normal;
+    text-align: left;
+    text-transform: none;
+}
+.area-nama-siswa input::placeholder {
+    font-size: 18px;
+    letter-spacing: normal;
+}
+.area-nama-siswa button {
+    margin-top: 12px;
+    padding: 14px;
+    font-size: 20px;
+}
+.area-nama-siswa .btn-ubah {
+    background: linear-gradient(100deg,#536987,#35466a);
+    box-shadow: none;
+}
+.area-nama-siswa .pesan-nama {
+    margin-top: 10px;
+    font-size: 18px;
+    line-height: 1.4;
+}
+.area-nama-siswa .pesan-nama.error { color: #ff9b9b; }
+.area-nama-siswa .pesan-nama.success { color: #75f3b5; }
+
 /* RESPONSIVE */
 
 @media(max-width:850px) {
+
     header {
         padding: 18px 20px;
     }
@@ -483,6 +503,7 @@ footer span {
 }
 
 @media(max-width:500px) {
+
     header {
         flex-direction: column;
         gap: 15px;
@@ -528,7 +549,7 @@ footer span {
     }
 
     input[type="text"] {
-        font-size: 22px;
+        font-size: 25px;
     }
 
     button {
@@ -553,452 +574,158 @@ footer span {
 <div class="circle two"></div>
 
 <header>
+
     <div class="brand">
         <div class="logo">📚</div>
         <div>
-            <h2>MATEMATIKA | KELAS BELAJAR</h2>
-            <p>Belajar, Berkembang, dan Berprestasi</p>
+            <h2>KELAS BELAJAR</h2>
+            <p>Belajar Matematika Jadi Menyenangkan</p>
         </div>
     </div>
 
-    <div class="year">📅 2026 / 2027</div>
+    <div class="year">
+        📅 2026 / 2027
+    </div>
+
 </header>
 
 <main class="content">
 
-<section class="intro">
-    <div class="tag">✨ PORTAL KELAS BELAJAR</div>
+    <!-- BAGIAN PERKENALAN -->
 
-    <h1>
-        Saatnya Tunjukkan
-        <span>Hasil Belajarmu!</span>
-    </h1>
+    <section class="intro">
 
-    <p>
-        Ikuti pembelajaran dari berbagai materi.
-        Masukkan kode yang diberikan oleh guru untuk
-        memulai kegiatan pembelajaran dengan mudah,
-        tertib, dan terarah.
-    </p>
-
-    <div class="features">
-        <div class="feature">📚 Seluruh Materi</div>
-        <div class="feature">📝 Penilaian Pembelajaran</div>
-        <div class="feature">🏆 Raih Hasil Terbaik</div>
-    </div>
-
-    <div class="illustration">
-        <div class="math-item">📖</div>
-        <div class="math-item">🔬</div>
-        <div class="math-item">🌍</div>
-        <div class="math-item">🎨</div>
-    </div>
-</section>
-
-<!-- KARTU LOGIN -->
-
-<section class="card">
-
-    <div class="card-icon">🔐</div>
-
-    <h2>SIAP MENGIKUTI PEMBELAJARAN?</h2>
-
-    <p class="subtitle">
-        Lengkapi identitas siswa terlebih dahulu,
-        kemudian masukkan kode belajar dari guru.
-    </p>
-
-    <!-- FORM NAMA SISWA -->
-
-    <div id="formNama" style="display:none;">
-
-        <label class="input-label" for="namaInput">
-            NAMA LENGKAP SISWA
-        </label>
-
-        <input
-            type="text"
-            id="namaInput"
-            maxlength="100"
-            placeholder="TULISKAN NAMA LENGKAP"
-            autocomplete="name"
-            autocapitalize="words"
-            style="text-transform:uppercase;letter-spacing:1px;"
-        >
-
-        <button id="btnSimpanNama" onclick="simpanNama()">
-            💾 SIMPAN NAMA
-        </button>
-
-    </div>
-
-    <!-- NAMA TERSIMPAN -->
-
-    <div id="identitasArea">
-
-        <div class="nama-box">
-            <div class="nama-label">NAMA SISWA</div>
-            <div class="nama-value" id="namaTersimpan">-</div>
+        <div class="tag">
+            ✨ PORTAL PEMBELAJARAN INTERAKTIF
         </div>
 
-        <button class="btn-ubah" onclick="ubahNama()">
-            ✏️ UBAH NAMA SISWA
-        </button>
+        <h1>
+            Saatnya Belajar
+            <span>Matematika!</span>
+        </h1>
 
-    </div>
+        <p>
+            Jelajahi dunia matematika dengan cara yang
+            lebih seru melalui materi interaktif,
+            simulasi menarik, dan tantangan belajar
+            yang menyenangkan.
+        </p>
 
-    <!-- KODE BELAJAR -->
+        <div class="features">
 
-    <div id="kodeArea" style="display:none;">
+            <div class="feature">🎮 Game Edukasi</div>
+            <div class="feature">🧠 Asah Kemampuan</div>
+            <div class="feature">🏆 Tantangan Belajar</div>
+
+        </div>
+
+        <div class="illustration">
+
+            <div class="math-item">+</div>
+            <div class="math-item">÷</div>
+            <div class="math-item">π</div>
+            <div class="math-item">√</div>
+
+        </div>
+
+    </section>
+
+    <!-- KARTU MASUK -->
+
+    <section class="card">
+
+        <div class="card-icon">🔐</div>
+
+        <h2>SIAP UNTUK BELAJAR?</h2>
+
+        <p class="subtitle">
+            Masukkan kode belajar yang diberikan
+            oleh guru untuk memulai pembelajaran.
+        </p>
+
+        <div id="areaNamaSiswa" class="area-nama-siswa" aria-live="polite">
+            <div class="nama-label">IDENTITAS SISWA</div>
+            <div class="pesan-nama">Memeriksa nama siswa...</div>
+        </div>
 
         <label class="input-label" for="kodeInput">
             KODE BELAJAR
         </label>
 
         <div class="input-wrapper">
+
             <input
                 type="text"
                 id="kodeInput"
                 maxlength="8"
-                placeholder="MASUKKAN KODE"
+                placeholder="KODE ANDA"
                 autocomplete="off"
                 autocapitalize="characters"
+                disabled
             >
+
         </div>
 
-        <button id="btnMulai" onclick="cekKode()">
+        <button id="btnMulai" onclick="cekKode()" disabled>
             🚀 MULAI BELAJAR
         </button>
 
-    </div>
+        <div class="message" id="message"></div>
 
-    <div class="message" id="message"></div>
+        <p class="hint">
+            💡 Pastikan kode yang dimasukkan
+            sudah benar.
+        </p>
 
-    <p class="hint" id="hint">
-        💡 Silakan lengkapi nama lengkap terlebih dahulu.
-    </p>
-
-</section>
+    </section>
 
 </main>
 
 <footer>
-    © 2026 <span>KELAS BELAJAR</span> | DIAN WIGUNA
+    © 2026 <span>KELAS BELAJAR</span>
+    | DIAN WIGUNA
 </footer>
 
 </div>
 
 <script>
 
-/* =========================================
-   URL GOOGLE APPS SCRIPT PEMERIKSA KODE
-========================================= */
+/* URL GOOGLE APPS SCRIPT */
 
 const API_URL =
 "https://script.google.com/macros/s/AKfycbz05boGvaQCPreibUbZpBKZ0WfsxYDDQWIJG9lFoi-hgF1clcctWLQogDyVEMRsDXUmLA/exec";
 
 
-/* =========================================
-   STATUS IDENTITAS
-========================================= */
+/* CEK KODE */
 
-let namaSiswa = "";
-let modeUbahNama = false;
-let identitasSiap = false;
+function cekKode() {
 
-
-/* =========================================
-   MEMERIKSA KONEKSI ANDROID
-========================================= */
-
-function bridgeSiap() {
-
-    return (
-        typeof AndroidBridge !== "undefined" &&
-        typeof AndroidBridge.getNamaSiswa === "function" &&
-        typeof AndroidBridge.simpanNama === "function"
-    );
-
-}
-
-
-/* =========================================
-   MEMUAT NAMA DARI ANDROID
-========================================= */
-
-function muatIdentitas() {
-
-    tampilPesan("Memeriksa identitas siswa...", "loading");
+    const kodeInput = document.getElementById("kodeInput");
+    const tombol = document.getElementById("btnMulai");
+    const kode = kodeInput.value.trim().toUpperCase();
 
     if (!navigator.onLine) {
         tampilPesan("Tidak ada koneksi internet.", "error");
         return;
     }
 
-    if (!bridgeSiap()) {
-
-        tampilPesan(
-            "Koneksi identitas Android belum tersedia. Fitur nama perlu dihubungkan melalui Sketchware.",
-            "error"
-        );
-
-        return;
-    }
-
-    try {
-
-        const nama = AndroidBridge.getNamaSiswa();
-
-        if (nama && nama.trim() !== "") {
-
-            namaSiswa = nama.trim().toUpperCase();
-            tampilkanNama();
-
-        } else {
-
-            tampilFormNama();
-
-        }
-
-    } catch (e) {
-
-        tampilPesan(
-            "Gagal membaca identitas siswa dari perangkat.",
-            "error"
-        );
-
-    }
-
-}
-
-
-/* =========================================
-   MENAMPILKAN FORM NAMA
-========================================= */
-
-function tampilFormNama() {
-
-    identitasSiap = false;
-
-    document.getElementById("formNama").style.display = "block";
-    document.getElementById("identitasArea").style.display = "none";
-    document.getElementById("kodeArea").style.display = "none";
-
-    document.getElementById("hint").textContent =
-        "💡 Masukkan nama lengkap sesuai identitas siswa.";
-
-    document.getElementById("namaInput").value =
-        namaSiswa || "";
-
-    tampilPesan(
-        "Silakan masukkan nama lengkap siswa.",
-        "loading"
-    );
-
-}
-
-
-/* =========================================
-   MENYIMPAN NAMA SISWA
-========================================= */
-
-function simpanNama() {
-
-    const input = document.getElementById("namaInput");
-    const tombol = document.getElementById("btnSimpanNama");
-
-    const nama = input.value.trim().replace(/\s+/g, " ").toUpperCase();
-
-    if (!nama) {
-
-        tampilPesan(
-            "Nama lengkap harus diisi terlebih dahulu.",
-            "error"
-        );
-
-        input.focus();
-        return;
-    }
-
-    if (nama.length < 3) {
-
-        tampilPesan(
-            "Silakan masukkan nama lengkap yang benar.",
-            "error"
-        );
-
-        input.focus();
-        return;
-    }
-
-    if (!navigator.onLine) {
-
-        tampilPesan(
-            "Koneksi internet diperlukan untuk menyimpan nama.",
-            "error"
-        );
-
-        return;
-    }
-
-    if (!bridgeSiap()) {
-
-        tampilPesan(
-            "Koneksi Android belum tersedia. Nama belum dapat disimpan.",
-            "error"
-        );
-
-        return;
-    }
-
-    tombol.disabled = true;
-    tombol.textContent = "⏳ MENYIMPAN NAMA...";
-
-    tampilPesan(
-        "Sedang menyimpan nama siswa...",
-        "loading"
-    );
-
-    try {
-
-        /*
-          Sketchware harus menyediakan:
-          simpanNama(nama)
-          Return:
-          BERHASIL atau GAGAL
-        */
-
-        const hasil = AndroidBridge.simpanNama(nama);
-
-        if (hasil === "BERHASIL") {
-
-            namaSiswa = nama;
-            modeUbahNama = false;
-
-            tampilkanNama();
-
-            tampilPesan(
-                "Nama siswa berhasil disimpan.",
-                "success"
-            );
-
-        } else {
-
-            tampilPesan(
-                "Nama belum berhasil disimpan. Silakan coba kembali.",
-                "error"
-            );
-
-        }
-
-    } catch (e) {
-
-        tampilPesan(
-            "Terjadi kesalahan saat menyimpan nama siswa.",
-            "error"
-        );
-
-    }
-
-    tombol.disabled = false;
-    tombol.textContent = "💾 SIMPAN NAMA";
-
-}
-
-
-/* =========================================
-   MENAMPILKAN IDENTITAS TERSIMPAN
-========================================= */
-
-function tampilkanNama() {
-
-    identitasSiap = true;
-
-    document.getElementById("formNama").style.display = "none";
-    document.getElementById("identitasArea").style.display = "block";
-    document.getElementById("kodeArea").style.display = "block";
-
-    document.getElementById("namaTersimpan").textContent =
-        namaSiswa;
-
-    document.getElementById("hint").textContent =
-        "💡 Pastikan kode belajar yang dimasukkan sudah benar.";
-
-}
-
-
-/* =========================================
-   MENGUBAH NAMA
-========================================= */
-
-function ubahNama() {
-
-    modeUbahNama = true;
-
-    tampilFormNama();
-
-    document.getElementById("namaInput").focus();
-
-}
-
-
-/* =========================================
-   CEK KODE BELAJAR
-========================================= */
-
-function cekKode() {
-
-    if (!identitasSiap || !namaSiswa) {
-
-        tampilPesan(
-            "Silakan lengkapi identitas siswa terlebih dahulu.",
-            "error"
-        );
-
-        return;
-    }
-
-    const kodeInput = document.getElementById("kodeInput");
-    const tombol = document.getElementById("btnMulai");
-
-    const kode = kodeInput.value.trim().toUpperCase();
-
-    if (!navigator.onLine) {
-
-        tampilPesan(
-            "Tidak ada koneksi internet.",
-            "error"
-        );
-
-        return;
-    }
-
     if (kode === "") {
-
-        tampilPesan(
-            "Silakan masukkan kode penilaian terlebih dahulu.",
-            "error"
-        );
-
+        tampilPesan("Silakan masukkan kode belajar terlebih dahulu.", "error");
         kodeInput.focus();
         return;
     }
 
+    // Cegah permintaan ganda
     if (tombol.disabled) return;
 
     tombol.disabled = true;
-    tombol.innerHTML = "⏳ MEMERIKSA KODE BELAJAR...";
-
-    tampilPesan(
-        "Sedang memeriksa kode penilaian...",
-        "loading"
-    );
+    tombol.innerHTML = "⏳ MEMERIKSA KODE...";
+    tampilPesan("Sedang memeriksa kode belajar...", "loading");
 
     let selesai = false;
     const script = document.createElement("script");
 
     function bersihkan() {
-
         selesai = true;
 
         if (script.parentNode) {
@@ -1008,11 +735,9 @@ function cekKode() {
         if (window.kbCallback) {
             delete window.kbCallback;
         }
-
     }
 
     const batasWaktu = setTimeout(function() {
-
         if (selesai) return;
 
         bersihkan();
@@ -1024,11 +749,9 @@ function cekKode() {
 
         tombol.disabled = false;
         tombol.innerHTML = "🚀 MULAI BELAJAR";
-
     }, 20000);
 
     window.kbCallback = function(data) {
-
         if (selesai) return;
 
         clearTimeout(batasWaktu);
@@ -1044,9 +767,7 @@ function cekKode() {
             tombol.innerHTML = "🎉 BERHASIL!";
 
             setTimeout(function() {
-
                 window.location.href = data.url;
-
             }, 1000);
 
         } else {
@@ -1054,23 +775,19 @@ function cekKode() {
             tampilPesan(
                 data && data.pesan
                     ? data.pesan
-                    : "Kode penilaian tidak sesuai.",
+                    : "Kode belajar tidak sesuai.",
                 "error"
             );
 
             tombol.disabled = false;
             tombol.innerHTML = "🚀 MULAI BELAJAR";
-
             kodeInput.focus();
-
         }
-
     };
 
     script.async = true;
 
     script.onerror = function() {
-
         if (selesai) return;
 
         clearTimeout(batasWaktu);
@@ -1083,7 +800,6 @@ function cekKode() {
 
         tombol.disabled = false;
         tombol.innerHTML = "🚀 MULAI BELAJAR";
-
     };
 
     script.src =
@@ -1092,29 +808,124 @@ function cekKode() {
         "&t=" + Date.now();
 
     document.head.appendChild(script);
-
 }
 
 
-/* =========================================
-   TAMPIL PESAN
-========================================= */
+
+
+/* IDENTITAS SISWA - TERHUBUNG KE JAVASCRIPT INTERFACE ANDROID */
+
+function tampilkanFormNama() {
+    const area = document.getElementById("areaNamaSiswa");
+    const kode = document.getElementById("kodeInput");
+    const tombolKode = document.getElementById("btnMulai");
+
+    kode.disabled = true;
+    tombolKode.disabled = true;
+
+    area.innerHTML = `
+        <label class="nama-label" for="inputNamaSiswa">NAMA LENGKAP SISWA</label>
+        <input id="inputNamaSiswa" type="text" maxlength="100"
+            placeholder="Ketik nama lengkap" autocomplete="name">
+        <button type="button" id="btnSimpanNama" onclick="simpanNamaSiswa()">
+            💾 SIMPAN NAMA
+        </button>
+        <div id="pesanNamaSiswa" class="pesan-nama"></div>
+    `;
+    document.getElementById("inputNamaSiswa").focus();
+}
+
+function tampilkanNamaSiswa(nama) {
+    nama = String(nama || "").trim();
+    if (!nama) {
+        tampilkanFormNama();
+        return;
+    }
+
+    const area = document.getElementById("areaNamaSiswa");
+    area.innerHTML = `
+        <span class="nama-label">NAMA SISWA TERDAFTAR</span>
+        <div class="nama-terdaftar" id="namaSiswaTersimpan"></div>
+        <button type="button" class="btn-ubah" onclick="ubahNamaSiswa()">
+            ✏️ UBAH NAMA
+        </button>
+    `;
+    document.getElementById("namaSiswaTersimpan").textContent = nama;
+    document.getElementById("kodeInput").disabled = false;
+    document.getElementById("btnMulai").disabled = false;
+}
+
+function ubahNamaSiswa() {
+    tampilkanFormNama();
+}
+
+function simpanNamaSiswa() {
+    const input = document.getElementById("inputNamaSiswa");
+    const tombol = document.getElementById("btnSimpanNama");
+    const pesan = document.getElementById("pesanNamaSiswa");
+    const nama = input.value.trim().replace(/\s+/g, " ");
+
+    if (nama.length < 3) {
+        pesan.className = "pesan-nama error";
+        pesan.textContent = "Masukkan nama lengkap dengan benar.";
+        input.focus();
+        return;
+    }
+
+    if (!window.AndroidBridge || typeof AndroidBridge.simpanNamaSiswa !== "function") {
+        pesan.className = "pesan-nama error";
+        pesan.textContent = "Penghubung aplikasi belum aktif. Periksa JavaScript Interface Sketchware.";
+        return;
+    }
+
+    tombol.disabled = true;
+    tombol.textContent = "⏳ MENYIMPAN NAMA...";
+    pesan.className = "pesan-nama";
+    pesan.textContent = "Mengirim nama siswa...";
+    AndroidBridge.simpanNamaSiswa(nama);
+}
+
+function gagalSimpanNama(pesanServer) {
+    const tombol = document.getElementById("btnSimpanNama");
+    const pesan = document.getElementById("pesanNamaSiswa");
+    if (tombol) {
+        tombol.disabled = false;
+        tombol.textContent = "💾 SIMPAN NAMA";
+    }
+    if (pesan) {
+        pesan.className = "pesan-nama error";
+        pesan.textContent = pesanServer || "Nama belum berhasil disimpan. Silakan coba kembali.";
+    }
+}
+
+function mulaiPemeriksaanNama() {
+    if (window.AndroidBridge && typeof AndroidBridge.ambilNamaSiswa === "function") {
+        AndroidBridge.ambilNamaSiswa();
+    } else {
+        const area = document.getElementById("areaNamaSiswa");
+        area.innerHTML = '<div class="pesan-nama error">Penghubung aplikasi belum aktif. Tambahkan JavaScript Interface AndroidBridge pada WebView.</div>';
+    }
+}
+
+
+/* TAMPIL PESAN */
 
 function tampilPesan(teks, kelas) {
 
-    const message = document.getElementById("message");
+    const message =
+        document.getElementById("message");
 
-    message.className = "message " + kelas;
+    message.className = `message ${kelas}`;
+
     message.textContent = teks;
 
 }
 
 
-/* =========================================
-   OTOMATIS HURUF KAPITAL
-========================================= */
+/* OTOMATIS HURUF KAPITAL */
 
-document.getElementById("kodeInput")
+document
+.getElementById("kodeInput")
 .addEventListener("input", function() {
 
     this.value = this.value.toUpperCase();
@@ -1122,41 +933,20 @@ document.getElementById("kodeInput")
 });
 
 
-document.getElementById("namaInput")
-.addEventListener("input", function() {
+/* ENTER UNTUK LOGIN */
 
-    this.value = this.value.toUpperCase();
-
-});
-
-
-/* =========================================
-   ENTER UNTUK LOGIN
-========================================= */
-
-document.getElementById("kodeInput")
+document
+.getElementById("kodeInput")
 .addEventListener("keydown", function(e) {
 
-    if (e.key === "Enter") {
+    if(e.key === "Enter") {
         cekKode();
     }
 
 });
 
 
-document.getElementById("namaInput")
-.addEventListener("keydown", function(e) {
-
-    if (e.key === "Enter") {
-        simpanNama();
-    }
-
-});
-
-
-/* =========================================
-   STATUS INTERNET
-========================================= */
+/* STATUS INTERNET */
 
 window.addEventListener("offline", function() {
 
@@ -1167,7 +957,6 @@ window.addEventListener("offline", function() {
 
 });
 
-
 window.addEventListener("online", function() {
 
     tampilPesan(
@@ -1175,14 +964,10 @@ window.addEventListener("online", function() {
         "success"
     );
 
-    muatIdentitas();
-
 });
 
 
-/* =========================================
-   BLOK KLIK KANAN
-========================================= */
+/* BLOK KLIK KANAN */
 
 document.addEventListener("contextmenu", function(e) {
 
@@ -1191,13 +976,11 @@ document.addEventListener("contextmenu", function(e) {
 });
 
 
-/* =========================================
-   BLOK SHORTCUT INSPECT SEDERHANA
-========================================= */
+/* BLOK SHORTCUT INSPECT SEDERHANA */
 
 document.addEventListener("keydown", function(e) {
 
-    if (
+    if(
         e.key === "F12" ||
         (e.ctrlKey && e.shiftKey && e.key === "I") ||
         (e.ctrlKey && e.shiftKey && e.key === "J") ||
@@ -1210,15 +993,8 @@ document.addEventListener("keydown", function(e) {
 
 });
 
-
-/* =========================================
-   MULAI
-========================================= */
-
-window.addEventListener("load", function() {
-
-    muatIdentitas();
-
+document.addEventListener("DOMContentLoaded", function() {
+    mulaiPemeriksaanNama();
 });
 
 </script>
