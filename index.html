@@ -163,6 +163,7 @@ button:active {
     font-size: 20px;
     line-height: 1.5;
     color: var(--yellow);
+    overflow-wrap: anywhere;
 }
 
 .student-name {
@@ -223,7 +224,6 @@ button:active {
 
     </div>
 
-
     <section class="hero">
 
         <h2>
@@ -254,10 +254,12 @@ button:active {
 
         </div>
 
+        <div id="pesanNama" class="message"></div>
+
     </div>
 
 
-    <!-- LOGIN KODE -->
+    <!-- AKSES PEMBELAJARAN -->
 
     <div class="card">
 
@@ -283,7 +285,7 @@ button:active {
             MULAI BELAJAR
         </button>
 
-        <div id="pesan" class="message"></div>
+        <div id="pesanKode" class="message"></div>
 
     </div>
 
@@ -299,7 +301,7 @@ button:active {
 <script>
 
 // ============================================
-// KONFIGURASI APPS SCRIPT HTML
+// URL APPS SCRIPT HTML
 // KHUSUS VALIDASI KODE AKSES
 // ============================================
 
@@ -314,18 +316,39 @@ const API_URL =
 const areaNamaSiswa =
 document.getElementById("areaNamaSiswa");
 
+const pesanNama =
+document.getElementById("pesanNama");
+
+const pesanKode =
+document.getElementById("pesanKode");
+
 const kodeInput =
 document.getElementById("kodeInput");
 
 const btnMulai =
 document.getElementById("btnMulai");
 
-const pesan =
-document.getElementById("pesan");
+
+// ============================================
+// PESAN IDENTITAS
+// ============================================
+
+function tampilPesanNama(teks) {
+    pesanNama.textContent = teks || "";
+}
 
 
 // ============================================
-// MENAMPILKAN FORM NAMA
+// PESAN KODE
+// ============================================
+
+function tampilPesanKode(teks) {
+    pesanKode.textContent = teks || "";
+}
+
+
+// ============================================
+// FORM NAMA SISWA
 // ============================================
 
 function tampilkanFormNama() {
@@ -343,7 +366,10 @@ function tampilkanFormNama() {
             autocomplete="name"
         >
 
-        <button onclick="simpanNamaSiswa()">
+        <button
+            id="btnSimpanNama"
+            onclick="simpanNamaSiswa()"
+        >
             SIMPAN NAMA
         </button>
 
@@ -357,6 +383,8 @@ function tampilkanFormNama() {
     kodeInput.disabled = true;
     btnMulai.disabled = true;
 
+    tampilPesanNama("");
+
 }
 
 
@@ -366,10 +394,12 @@ function tampilkanFormNama() {
 
 function tampilkanNamaSiswa(nama) {
 
-    if (!nama) {
+    if (!nama || !String(nama).trim()) {
         tampilkanFormNama();
         return;
     }
+
+    nama = String(nama).trim();
 
     areaNamaSiswa.innerHTML = `
 
@@ -393,11 +423,13 @@ function tampilkanNamaSiswa(nama) {
     kodeInput.disabled = false;
     btnMulai.disabled = false;
 
+    tampilPesanNama("Nama siswa berhasil terdaftar.");
+
 }
 
 
 // ============================================
-// MENGAMANKAN TAMPILAN NAMA
+// AMANKAN TAMPILAN TEKS
 // ============================================
 
 function escapeHTML(teks) {
@@ -421,7 +453,7 @@ function escapeHTML(teks) {
 
 
 // ============================================
-// UBAH NAMA
+// UBAH NAMA SISWA
 // ============================================
 
 function ubahNamaSiswa() {
@@ -432,7 +464,8 @@ function ubahNamaSiswa() {
 
 
 // ============================================
-// MENYIMPAN NAMA SISWA MELALUI ANDROID
+// SIMPAN NAMA SISWA
+// MELALUI ANDROID BRIDGE
 // ============================================
 
 function simpanNamaSiswa() {
@@ -440,45 +473,123 @@ function simpanNamaSiswa() {
     const input =
     document.getElementById("namaSiswaInput");
 
+    const tombol =
+    document.getElementById("btnSimpanNama");
+
     if (!input) return;
 
     const nama = input.value.trim();
 
     if (nama.length < 3) {
 
-        tampilPesan(
+        tampilPesanNama(
             "Nama lengkap minimal 3 karakter."
         );
 
         return;
     }
 
-    if (
-        typeof window.AndroidBridge === "undefined" ||
-        typeof window.AndroidBridge.simpanNamaSiswa !== "function"
-    ) {
 
-        tampilPesan(
-            "Penghubung aplikasi belum aktif."
+    try {
+
+        // CEK ANDROID BRIDGE
+
+        if (
+            typeof window.AndroidBridge === "undefined"
+        ) {
+
+            tampilPesanNama(
+                "ERROR 1: AndroidBridge tidak ditemukan."
+            );
+
+            return;
+        }
+
+
+        // CEK TES BRIDGE
+
+        if (
+            typeof window.AndroidBridge.tesBridge !== "function"
+        ) {
+
+            tampilPesanNama(
+                "ERROR 2: Fungsi tesBridge tidak tersedia."
+            );
+
+            return;
+        }
+
+
+        const hasilTes =
+        window.AndroidBridge.tesBridge();
+
+
+        if (hasilTes !== "BRIDGE AKTIF") {
+
+            tampilPesanNama(
+                "ERROR 3: AndroidBridge tidak aktif."
+            );
+
+            return;
+        }
+
+
+        // CEK FUNGSI SIMPAN
+
+        if (
+            typeof window.AndroidBridge.simpanNamaSiswa !== "function"
+        ) {
+
+            tampilPesanNama(
+                "ERROR 4: Fungsi simpanNamaSiswa tidak ditemukan."
+            );
+
+            return;
+        }
+
+
+        // KIRIM NAMA KE ANDROID
+
+        tampilPesanNama(
+            "Mengirim nama siswa ke server..."
         );
 
-        return;
+        if (tombol) {
+            tombol.disabled = true;
+        }
+
+        window.AndroidBridge.simpanNamaSiswa(nama);
+
+
+    } catch (e) {
+
+        if (tombol) {
+            tombol.disabled = false;
+        }
+
+        tampilPesanNama(
+            "Kesalahan Bridge: " + e.message
+        );
+
     }
-
-    tampilPesan("Menyimpan nama siswa...");
-
-    window.AndroidBridge.simpanNamaSiswa(nama);
 
 }
 
 
 // ============================================
-// PESAN GAGAL SIMPAN
+// RESPONS GAGAL SIMPAN DARI ANDROID
 // ============================================
 
 function gagalSimpanNama(pesanServer) {
 
-    tampilPesan(
+    const tombol =
+    document.getElementById("btnSimpanNama");
+
+    if (tombol) {
+        tombol.disabled = false;
+    }
+
+    tampilPesanNama(
         pesanServer || "Nama gagal disimpan."
     );
 
@@ -502,78 +613,70 @@ function mulaiPemeriksaanNama() {
     kodeInput.disabled = true;
     btnMulai.disabled = true;
 
-
-    if (typeof window.AndroidBridge === "undefined") {
-
-        areaNamaSiswa.innerHTML = `
-
-            <div class="message">
-                Penghubung aplikasi belum aktif.
-                Tambahkan JavaScript Interface pada WebView.
-            </div>
-
-        `;
-
-        return;
-    }
+    tampilPesanNama("");
 
 
-    if (
-        typeof window.AndroidBridge.tesBridge !== "function"
-    ) {
+    try {
 
-        tampilkanFormNama();
+        if (
+            typeof window.AndroidBridge === "undefined"
+        ) {
 
-        tampilPesan(
-            "Fungsi tesBridge tidak ditemukan."
+            tampilPesanNama(
+                "AndroidBridge belum ditemukan pada WebView."
+            );
+
+            return;
+        }
+
+
+        if (
+            typeof window.AndroidBridge.tesBridge !== "function"
+        ) {
+
+            tampilPesanNama(
+                "Fungsi tesBridge tidak ditemukan."
+            );
+
+            return;
+        }
+
+
+        const hasil =
+        window.AndroidBridge.tesBridge();
+
+
+        if (hasil !== "BRIDGE AKTIF") {
+
+            tampilPesanNama(
+                "Pengujian AndroidBridge gagal."
+            );
+
+            return;
+        }
+
+
+        if (
+            typeof window.AndroidBridge.ambilNamaSiswa !== "function"
+        ) {
+
+            tampilPesanNama(
+                "Fungsi ambilNamaSiswa tidak ditemukan."
+            );
+
+            return;
+        }
+
+
+        window.AndroidBridge.ambilNamaSiswa();
+
+    } catch (e) {
+
+        tampilPesanNama(
+            "Kesalahan pemeriksaan: " + e.message
         );
 
-        return;
     }
-
-
-    const hasil =
-    window.AndroidBridge.tesBridge();
-
-
-    if (hasil !== "BRIDGE AKTIF") {
-
-        tampilkanFormNama();
-
-        tampilPesan(
-            "Koneksi AndroidBridge gagal."
-        );
-
-        return;
-    }
-
-
-    if (
-        typeof window.AndroidBridge.ambilNamaSiswa !== "function"
-    ) {
-
-        tampilkanFormNama();
-
-        tampilPesan(
-            "Fungsi ambilNamaSiswa tidak ditemukan."
-        );
-
-        return;
-    }
-
-
-    window.AndroidBridge.ambilNamaSiswa();
-
-}
-
-
-// ============================================
-// PESAN UMUM
-// ============================================
-
-function tampilPesan(teks) {
-
-    pesan.textContent = teks;
 
 }
 
@@ -584,11 +687,12 @@ function tampilPesan(teks) {
 
 function cekKode() {
 
-    const kode = kodeInput.value.trim().toUpperCase();
+    const kode =
+    kodeInput.value.trim().toUpperCase();
 
     if (!kode) {
 
-        tampilPesan(
+        tampilPesanKode(
             "Silakan masukkan kode akses."
         );
 
@@ -596,30 +700,41 @@ function cekKode() {
     }
 
 
-    tampilPesan("Memeriksa kode akses...");
+    tampilPesanKode(
+        "Memeriksa kode akses..."
+    );
 
     btnMulai.disabled = true;
 
 
-    const script = document.createElement("script");
+    const script =
+    document.createElement("script");
 
-    const callbackName = "kbCallback";
+    const callbackName =
+    "kbCallback";
+
 
     window[callbackName] = function(data) {
 
+        script.remove();
+
         try {
 
-            script.remove();
+            if (
+                data &&
+                data.status === true &&
+                data.url
+            ) {
 
-            if (data && data.status === true && data.url) {
-
-                tampilPesan("Kode berhasil. Membuka pembelajaran...");
+                tampilPesanKode(
+                    "Kode berhasil. Membuka pembelajaran..."
+                );
 
                 window.location.href = data.url;
 
             } else {
 
-                tampilPesan(
+                tampilPesanKode(
                     data && data.pesan
                     ? data.pesan
                     : "Kode akses tidak valid."
@@ -629,9 +744,11 @@ function cekKode() {
 
             }
 
-        } catch(e) {
+        } catch (e) {
 
-            tampilPesan("Terjadi kesalahan.");
+            tampilPesanKode(
+                "Terjadi kesalahan validasi kode."
+            );
 
             btnMulai.disabled = false;
 
@@ -642,7 +759,7 @@ function cekKode() {
 
     script.onerror = function() {
 
-        tampilPesan(
+        tampilPesanKode(
             "Gagal menghubungi server kode akses."
         );
 
@@ -675,7 +792,8 @@ kodeInput.addEventListener(
     "input",
     function() {
 
-        this.value = this.value.toUpperCase();
+        this.value =
+        this.value.toUpperCase();
 
     }
 );
@@ -705,7 +823,7 @@ window.addEventListener(
     "offline",
     function() {
 
-        tampilPesan(
+        tampilPesanKode(
             "Koneksi internet terputus."
         );
 
@@ -716,7 +834,7 @@ window.addEventListener(
     "online",
     function() {
 
-        tampilPesan("");
+        tampilPesanKode("");
 
     }
 );
@@ -737,7 +855,7 @@ document.addEventListener(
 
 
 // ============================================
-// PEMERIKSAAN BRIDGE SETELAH HTML DIMUAT
+// HTML SELESAI DIMUAT
 // ============================================
 
 document.addEventListener(
