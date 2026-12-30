@@ -993,29 +993,46 @@ document.addEventListener("keydown", function(e) {
 
 });
 
+
 document.addEventListener("DOMContentLoaded", function() {
-    function mulaiPemeriksaanNama() {
+
     const area = document.getElementById("areaNamaSiswa");
 
+    // KUNCI INPUT KODE SAAT PEMERIKSAAN
+    document.getElementById("kodeInput").disabled = true;
+    document.getElementById("btnMulai").disabled = true;
+
+    // TAMPILKAN STATUS PEMERIKSAAN
     area.innerHTML = `
+        <div class="nama-label">IDENTITAS SISWA</div>
         <div class="pesan-nama">
-            AndroidBridge: ${typeof window.AndroidBridge}<br>
-            ambilNamaSiswa: ${
-                window.AndroidBridge
-                ? typeof window.AndroidBridge.ambilNamaSiswa
-                : "tidak tersedia"
-            }
+            Memeriksa identitas perangkat...
         </div>
     `;
 
+    // PERIKSA ANDROID BRIDGE
     if (
         window.AndroidBridge &&
         typeof window.AndroidBridge.ambilNamaSiswa === "function"
     ) {
-        AndroidBridge.ambilNamaSiswa();
+
+        // MINTA ANDROID MEMERIKSA NAMA
+        window.AndroidBridge.ambilNamaSiswa();
+
+    } else {
+
+        area.innerHTML = `
+            <div class="nama-label">IDENTITAS SISWA</div>
+            <div class="pesan-nama error">
+                Penghubung Android belum aktif.
+                Silakan hubungi guru.
+            </div>
+        `;
+
     }
-};
+
 });
+
 
 </script>
 
