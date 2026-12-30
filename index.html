@@ -16,551 +16,193 @@
 :root {
     --navy: #101735;
     --purple: #673de6;
-    --blue: #328cff;
-    --cyan: #37d5ee;
-    --yellow: #ffcf55;
+    --blue: #2878ff;
+    --cyan: #25d5e8;
+    --yellow: #ffd43b;
     --white: #ffffff;
 }
 
 body {
+    min-height: 100vh;
     font-family: Arial, sans-serif;
-    min-height: 100vh;
-    color: white;
     background:
-        radial-gradient(circle at 15% 20%, #353078 0%, transparent 35%),
-        radial-gradient(circle at 85% 80%, #173e77 0%, transparent 35%),
-        linear-gradient(135deg, #101735, #171943 55%, #101e42);
-    overflow-x: hidden;
+        radial-gradient(circle at top right, #34317b, transparent 40%),
+        linear-gradient(135deg, #101735, #21164e);
+    color: white;
+    padding: 25px;
 }
 
-.overlay {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    overflow: hidden;
+.container {
+    max-width: 950px;
+    margin: auto;
 }
 
-/* DEKORASI LATAR */
-
-.circle {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(2px);
-    opacity: .15;
-    pointer-events: none;
-}
-
-.circle.one {
-    width: 250px;
-    height: 250px;
-    background: #36c9ff;
-    top: 15%;
-    left: -100px;
-}
-
-.circle.two {
-    width: 300px;
-    height: 300px;
-    background: #a45aff;
-    bottom: 5%;
-    right: -120px;
-}
-
-/* HEADER */
-
-header {
-    width: 100%;
-    padding: 22px 6%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid rgba(255,255,255,.12);
-    background: rgba(12,20,49,.55);
-    backdrop-filter: blur(15px);
-    position: relative;
-    z-index: 2;
-}
-
-.brand {
+.header {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 15px;
+    margin-bottom: 45px;
 }
 
 .logo {
-    width: 55px;
-    height: 55px;
-    border-radius: 17px;
-    background: linear-gradient(135deg,#35caff,#7654ff);
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #2878ff, #673de6);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 30px;
-    box-shadow: 0 5px 20px #328cff55;
-}
-
-.brand h2 {
-    font-size: 25px;
-    letter-spacing: 1px;
-    font-weight: 900;
-}
-
-.brand p {
-    font-size: 20px;
-    color: #a9c7ff;
-    margin-top: 4px;
-}
-
-.year {
-    padding: 12px 20px;
-    border-radius: 30px;
-    background: rgba(255,255,255,.09);
-    border: 1px solid rgba(255,255,255,.15);
-    color: #ffe08a;
-    font-size: 20px;
-    font-weight: bold;
-}
-
-/* KONTEN UTAMA */
-
-.content {
-    flex: 1;
-    width: 100%;
-    max-width: 1200px;
-    margin: auto;
-    padding: 45px 25px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 55px;
-    position: relative;
-    z-index: 1;
-}
-
-/* BAGIAN KIRI */
-
-.intro {
-    padding: 15px;
-}
-
-.tag {
-    display: inline-block;
-    padding: 11px 18px;
-    border-radius: 30px;
-    color: #a9f3ff;
-    background: rgba(55,213,238,.12);
-    border: 1px solid rgba(55,213,238,.3);
-    font-size: 20px;
-    font-weight: bold;
-    margin-bottom: 25px;
-}
-
-.intro h1 {
-    font-size: clamp(38px, 5vw, 62px);
-    line-height: 1.15;
-    font-weight: 900;
-    margin-bottom: 22px;
-}
-
-.intro h1 span {
-    background: linear-gradient(90deg,#45d9ff,#a68aff,#ffcf55);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-.intro > p {
-    font-size: 22px;
-    line-height: 1.7;
-    color: #c6d3f3;
-    max-width: 520px;
-}
-
-.features {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 30px;
-}
-
-.feature {
-    padding: 13px 16px;
-    border-radius: 14px;
-    background: rgba(255,255,255,.08);
-    border: 1px solid rgba(255,255,255,.1);
-    font-size: 20px;
-}
-
-/* ILUSTRASI */
-
-.illustration {
-    margin-top: 35px;
-    display: flex;
-    justify-content: center;
-    gap: 18px;
-    align-items: center;
-}
-
-.math-item {
-    width: 75px;
-    height: 75px;
-    border-radius: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 35px;
-    font-weight: bold;
-    animation: float 3s ease-in-out infinite;
-    box-shadow: 0 8px 25px rgba(0,0,0,.2);
-}
-
-.math-item:nth-child(1) {
-    background: linear-gradient(135deg,#348dff,#2460d6);
-}
-
-.math-item:nth-child(2) {
-    background: linear-gradient(135deg,#9c65ff,#653bd4);
-    animation-delay: .4s;
-}
-
-.math-item:nth-child(3) {
-    background: linear-gradient(135deg,#ffcf55,#f39b26);
-    color: #34254a;
-    animation-delay: .8s;
-}
-
-.math-item:nth-child(4) {
-    background: linear-gradient(135deg,#29d7c2,#139a9d);
-    animation-delay: 1.2s;
-}
-
-@keyframes float {
-    0%,100% { transform: translateY(0); }
-    50% { transform: translateY(-12px); }
-}
-
-/* KARTU LOGIN */
-
-.card {
-    width: 100%;
-    max-width: 440px;
-    margin: auto;
-    padding: 35px;
-    border-radius: 28px;
-    background: linear-gradient(
-        145deg,
-        rgba(39,55,105,.95),
-        rgba(27,34,78,.96)
-    );
-    border: 1px solid rgba(255,255,255,.17);
-    box-shadow: 0 20px 60px rgba(0,0,0,.35);
-    backdrop-filter: blur(15px);
-}
-
-.card-icon {
-    width: 75px;
-    height: 75px;
-    border-radius: 22px;
-    margin: 0 auto 20px;
-    background: linear-gradient(135deg,#39c9ff,#7255ff);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 38px;
-    box-shadow: 0 8px 25px #348dff55;
-}
-
-.card h2 {
-    text-align: center;
-    font-size: 27px;
-    margin-bottom: 12px;
-}
-
-.card .subtitle {
-    text-align: center;
-    color: #bac9ed;
-    font-size: 20px;
-    line-height: 1.5;
-    margin-bottom: 28px;
-}
-
-.input-label {
-    display: block;
-    font-size: 20px;
-    font-weight: bold;
-    margin-bottom: 12px;
-    color: #e2eaff;
-}
-
-.input-wrapper {
-    position: relative;
-}
-
-input[type="text"] {
-    width: 100%;
-    padding: 19px 15px;
-    border: 2px solid rgba(116,168,255,.4);
-    border-radius: 15px;
-    background: #111b42;
-    color: white;
     font-size: 28px;
     font-weight: bold;
-    text-align: center;
-    letter-spacing: 5px;
-    text-transform: uppercase;
-    outline: none;
-    transition: .3s;
 }
 
-input::placeholder {
-    color: #7184b6;
+.header h1 {
+    font-size: 25px;
+}
+
+.header p {
     font-size: 20px;
-    letter-spacing: 2px;
+    color: #b9c6ef;
+    margin-top: 5px;
+}
+
+.hero {
+    margin-bottom: 30px;
+}
+
+.hero h2 {
+    font-size: 35px;
+    line-height: 1.3;
+    margin-bottom: 15px;
+}
+
+.hero h2 span {
+    color: var(--cyan);
+}
+
+.hero p {
+    font-size: 20px;
+    line-height: 1.7;
+    color: #d5defa;
+}
+
+.card {
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 22px;
+    padding: 28px;
+    margin-top: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+.card h3 {
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+.label {
+    display: block;
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: #dbe5ff;
+}
+
+input {
+    width: 100%;
+    padding: 17px;
+    border-radius: 12px;
+    border: 2px solid #6576a9;
+    background: #111d43;
+    color: white;
+    font-size: 21px;
+    outline: none;
+    margin-bottom: 18px;
 }
 
 input:focus {
-    border-color: #42d7ff;
-    box-shadow: 0 0 0 4px rgba(55,213,238,.13);
+    border-color: var(--cyan);
 }
 
-/* TOMBOL */
+input::placeholder {
+    color: #9eadd1;
+}
 
 button {
     width: 100%;
-    margin-top: 20px;
-    padding: 19px;
     border: none;
-    border-radius: 15px;
-    background: linear-gradient(100deg,#328cff,#7651ef);
+    border-radius: 12px;
+    padding: 17px;
+    font-size: 21px;
+    font-weight: bold;
     color: white;
-    font-size: 23px;
-    font-weight: 900;
+    background: linear-gradient(135deg, #2878ff, #673de6);
     cursor: pointer;
-    transition: .3s;
-    box-shadow: 0 8px 25px rgba(50,140,255,.3);
-}
-
-button:hover:not(:disabled) {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 30px rgba(50,140,255,.45);
-}
-
-button:active {
-    transform: scale(.98);
 }
 
 button:disabled {
-    background: #68738f;
+    opacity: 0.5;
     cursor: not-allowed;
-    box-shadow: none;
 }
 
-/* PESAN */
+button:active {
+    transform: scale(0.99);
+}
 
-.message {
-    margin-top: 20px;
-    padding: 12px;
+.info {
+    margin-top: 15px;
+    padding: 14px;
+    background: rgba(37,213,232,0.12);
     border-radius: 12px;
-    text-align: center;
-    font-size: 20px;
-    min-height: 48px;
-    line-height: 1.4;
-}
-
-.loading {
-    color: #ffe08a;
-    background: rgba(255,207,85,.1);
-}
-
-.error {
-    color: #ff9b9b;
-    background: rgba(255,80,80,.12);
-}
-
-.success {
-    color: #75f3b5;
-    background: rgba(70,255,160,.1);
-}
-
-/* PETUNJUK */
-
-.hint {
-    text-align: center;
-    margin-top: 18px;
-    color: #aebee2;
+    color: #b9f5ff;
     font-size: 20px;
     line-height: 1.5;
 }
 
-/* FOOTER */
-
-footer {
-    text-align: center;
-    padding: 20px;
-    color: #aab8dc;
+.message {
+    margin-top: 15px;
     font-size: 20px;
-    border-top: 1px solid rgba(255,255,255,.1);
-    background: rgba(12,20,49,.35);
+    line-height: 1.5;
+    color: var(--yellow);
 }
 
-footer span {
-    color: #54d6ff;
+.student-name {
+    font-size: 25px;
     font-weight: bold;
-}
-
-
-
-/* IDENTITAS SISWA */
-.area-nama-siswa {
-    margin: 0 0 24px;
-    padding: 18px;
-    border: 1px solid rgba(55,213,238,.35);
-    border-radius: 16px;
-    background: rgba(17,27,66,.75);
-}
-.area-nama-siswa .nama-label {
-    display: block;
-    color: #a9f3ff;
-    font-size: 20px;
-    font-weight: bold;
-    margin-bottom: 10px;
-    letter-spacing: .5px;
-}
-.area-nama-siswa .nama-terdaftar {
-    color: #fff;
-    font-size: 22px;
-    font-weight: bold;
-    line-height: 1.4;
+    color: var(--yellow);
+    margin: 12px 0 20px;
     overflow-wrap: anywhere;
 }
-.area-nama-siswa input {
-    width: 100%;
-    padding: 15px;
-    border: 2px solid rgba(116,168,255,.4);
-    border-radius: 12px;
-    background: #111b42;
-    color: white;
-    font-size: 20px;
-    letter-spacing: normal;
-    text-align: left;
-    text-transform: none;
+
+.change-name {
+    margin-top: 15px;
+    background: transparent;
+    border: 1px solid #8b9ac7;
+    color: #dbe5ff;
 }
-.area-nama-siswa input::placeholder {
+
+.footer {
+    text-align: center;
+    margin-top: 40px;
+    color: #9eadd1;
     font-size: 18px;
-    letter-spacing: normal;
-}
-.area-nama-siswa button {
-    margin-top: 12px;
-    padding: 14px;
-    font-size: 20px;
-}
-.area-nama-siswa .btn-ubah {
-    background: linear-gradient(100deg,#536987,#35466a);
-    box-shadow: none;
-}
-.area-nama-siswa .pesan-nama {
-    margin-top: 10px;
-    font-size: 18px;
-    line-height: 1.4;
-}
-.area-nama-siswa .pesan-nama.error { color: #ff9b9b; }
-.area-nama-siswa .pesan-nama.success { color: #75f3b5; }
-
-/* RESPONSIVE */
-
-@media(max-width:850px) {
-
-    header {
-        padding: 18px 20px;
-    }
-
-    .content {
-        grid-template-columns: 1fr;
-        gap: 30px;
-        padding: 35px 20px;
-    }
-
-    .intro {
-        text-align: center;
-        padding: 5px;
-    }
-
-    .intro > p {
-        margin: auto;
-    }
-
-    .features {
-        justify-content: center;
-    }
-
-    .illustration {
-        margin-top: 25px;
-    }
-
-    .card {
-        max-width: 500px;
-    }
+    line-height: 1.6;
 }
 
-@media(max-width:500px) {
-
-    header {
-        flex-direction: column;
-        gap: 15px;
+@media(max-width:600px) {
+    body {
+        padding: 18px;
     }
 
-    .brand h2 {
-        font-size: 23px;
+    .header h1 {
+        font-size: 22px;
     }
 
-    .brand p {
-        font-size: 20px;
-    }
-
-    .year {
-        font-size: 20px;
-    }
-
-    .content {
-        padding: 25px 15px;
-    }
-
-    .intro h1 {
-        font-size: 40px;
-    }
-
-    .intro > p {
-        font-size: 20px;
-    }
-
-    .math-item {
-        width: 62px;
-        height: 62px;
+    .hero h2 {
         font-size: 29px;
     }
 
     .card {
-        padding: 27px 20px;
-        border-radius: 22px;
-    }
-
-    .card h2 {
-        font-size: 25px;
-    }
-
-    input[type="text"] {
-        font-size: 25px;
-    }
-
-    button {
-        font-size: 21px;
-    }
-}
-
-@media(prefers-reduced-motion:reduce) {
-    *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
+        padding: 21px;
     }
 }
 </style>
@@ -568,434 +210,544 @@ footer span {
 
 <body>
 
-<div class="overlay">
+<div class="container">
 
-<div class="circle one"></div>
-<div class="circle two"></div>
+    <div class="header">
 
-<header>
+        <div class="logo">KB</div>
 
-    <div class="brand">
-        <div class="logo">📚</div>
         <div>
-            <h2>KELAS BELAJAR</h2>
-            <p>Belajar Matematika Jadi Menyenangkan</p>
-        </div>
-    </div>
-
-    <div class="year">
-        📅 2026 / 2027
-    </div>
-
-</header>
-
-<main class="content">
-
-    <!-- BAGIAN PERKENALAN -->
-
-    <section class="intro">
-
-        <div class="tag">
-            ✨ PORTAL PEMBELAJARAN INTERAKTIF
+            <h1>KELAS BELAJAR</h1>
+            <p>Portal Pembelajaran Digital</p>
         </div>
 
-        <h1>
-            Saatnya Belajar
-            <span>Matematika!</span>
-        </h1>
+    </div>
+
+
+    <section class="hero">
+
+        <h2>
+            Selamat Datang di
+            <span>KELAS BELAJAR</span>
+        </h2>
 
         <p>
-            Jelajahi dunia matematika dengan cara yang
-            lebih seru melalui materi interaktif,
-            simulasi menarik, dan tantangan belajar
-            yang menyenangkan.
+            Media pembelajaran interaktif untuk membantu
+            peserta didik belajar lebih mudah, menarik,
+            dan menyenangkan.
         </p>
-
-        <div class="features">
-
-            <div class="feature">🎮 Game Edukasi</div>
-            <div class="feature">🧠 Asah Kemampuan</div>
-            <div class="feature">🏆 Tantangan Belajar</div>
-
-        </div>
-
-        <div class="illustration">
-
-            <div class="math-item">+</div>
-            <div class="math-item">÷</div>
-            <div class="math-item">π</div>
-            <div class="math-item">√</div>
-
-        </div>
 
     </section>
 
-    <!-- KARTU MASUK -->
 
-    <section class="card">
+    <!-- IDENTITAS SISWA -->
 
-        <div class="card-icon">🔐</div>
+    <div class="card">
 
-        <h2>SIAP UNTUK BELAJAR?</h2>
+        <h3>IDENTITAS SISWA</h3>
 
-        <p class="subtitle">
-            Masukkan kode belajar yang diberikan
-            oleh guru untuk memulai pembelajaran.
-        </p>
+        <div id="areaNamaSiswa">
 
-        <div id="areaNamaSiswa" class="area-nama-siswa" aria-live="polite">
-            <div class="nama-label">IDENTITAS SISWA</div>
-            <div class="pesan-nama">Memeriksa nama siswa...</div>
+            <div class="info">
+                Memeriksa nama siswa...
+            </div>
+
         </div>
 
-        <label class="input-label" for="kodeInput">
-            KODE BELAJAR
+    </div>
+
+
+    <!-- LOGIN KODE -->
+
+    <div class="card">
+
+        <h3>AKSES PEMBELAJARAN</h3>
+
+        <label class="label" for="kodeInput">
+            Masukkan Kode Akses
         </label>
 
-        <div class="input-wrapper">
+        <input
+            type="text"
+            id="kodeInput"
+            placeholder="Masukkan kode..."
+            autocomplete="off"
+            disabled
+        >
 
-            <input
-                type="text"
-                id="kodeInput"
-                maxlength="8"
-                placeholder="KODE ANDA"
-                autocomplete="off"
-                autocapitalize="characters"
-                disabled
-            >
-
-        </div>
-
-        <button id="btnMulai" onclick="cekKode()" disabled>
-            🚀 MULAI BELAJAR
+        <button
+            id="btnMulai"
+            onclick="cekKode()"
+            disabled
+        >
+            MULAI BELAJAR
         </button>
 
-        <div class="message" id="message"></div>
+        <div id="pesan" class="message"></div>
 
-        <p class="hint">
-            💡 Pastikan kode yang dimasukkan
-            sudah benar.
-        </p>
+    </div>
 
-    </section>
 
-</main>
-
-<footer>
-    © 2026 <span>KELAS BELAJAR</span>
-    | DIAN WIGUNA
-</footer>
+    <div class="footer">
+        KELAS BELAJAR<br>
+        Belajar Aktif, Kreatif, dan Menyenangkan.
+    </div>
 
 </div>
 
+
 <script>
 
-/* URL GOOGLE APPS SCRIPT */
+// ============================================
+// KONFIGURASI APPS SCRIPT HTML
+// KHUSUS VALIDASI KODE AKSES
+// ============================================
 
 const API_URL =
 "https://script.google.com/macros/s/AKfycbwQod9JgTC9oaWxiDomt0Vw6RxnlokyLG0aMwupVzhcz-GYT75W6hYwlx-yXoDo76Lt/exec";
 
 
-/* CEK KODE */
+// ============================================
+// ELEMEN HTML
+// ============================================
 
-function cekKode() {
+const areaNamaSiswa =
+document.getElementById("areaNamaSiswa");
 
-    const kodeInput = document.getElementById("kodeInput");
-    const tombol = document.getElementById("btnMulai");
-    const kode = kodeInput.value.trim().toUpperCase();
+const kodeInput =
+document.getElementById("kodeInput");
 
-    if (!navigator.onLine) {
-        tampilPesan("Tidak ada koneksi internet.", "error");
-        return;
-    }
+const btnMulai =
+document.getElementById("btnMulai");
 
-    if (kode === "") {
-        tampilPesan("Silakan masukkan kode belajar terlebih dahulu.", "error");
-        kodeInput.focus();
-        return;
-    }
-
-    // Cegah permintaan ganda
-    if (tombol.disabled) return;
-
-    tombol.disabled = true;
-    tombol.innerHTML = "⏳ MEMERIKSA KODE...";
-    tampilPesan("Sedang memeriksa kode belajar...", "loading");
-
-    let selesai = false;
-    const script = document.createElement("script");
-
-    function bersihkan() {
-        selesai = true;
-
-        if (script.parentNode) {
-            script.parentNode.removeChild(script);
-        }
-
-        if (window.kbCallback) {
-            delete window.kbCallback;
-        }
-    }
-
-    const batasWaktu = setTimeout(function() {
-        if (selesai) return;
-
-        bersihkan();
-
-        tampilPesan(
-            "Server terlalu lama merespons. Silakan coba kembali.",
-            "error"
-        );
-
-        tombol.disabled = false;
-        tombol.innerHTML = "🚀 MULAI BELAJAR";
-    }, 20000);
-
-    window.kbCallback = function(data) {
-        if (selesai) return;
-
-        clearTimeout(batasWaktu);
-        bersihkan();
-
-        if (data && data.status === true && data.url) {
-
-            tampilPesan(
-                "✅ Kode benar! Selamat belajar...",
-                "success"
-            );
-
-            tombol.innerHTML = "🎉 BERHASIL!";
-
-            setTimeout(function() {
-                window.location.href = data.url;
-            }, 1000);
-
-        } else {
-
-            tampilPesan(
-                data && data.pesan
-                    ? data.pesan
-                    : "Kode belajar tidak sesuai.",
-                "error"
-            );
-
-            tombol.disabled = false;
-            tombol.innerHTML = "🚀 MULAI BELAJAR";
-            kodeInput.focus();
-        }
-    };
-
-    script.async = true;
-
-    script.onerror = function() {
-        if (selesai) return;
-
-        clearTimeout(batasWaktu);
-        bersihkan();
-
-        tampilPesan(
-            "Gagal menghubungi server. Periksa koneksi internet atau URL Web App.",
-            "error"
-        );
-
-        tombol.disabled = false;
-        tombol.innerHTML = "🚀 MULAI BELAJAR";
-    };
-
-    script.src =
-        API_URL +
-        "?kode=" + encodeURIComponent(kode) +
-        "&t=" + Date.now();
-
-    document.head.appendChild(script);
-}
+const pesan =
+document.getElementById("pesan");
 
 
-
-
-/* IDENTITAS SISWA - TERHUBUNG KE JAVASCRIPT INTERFACE ANDROID */
+// ============================================
+// MENAMPILKAN FORM NAMA
+// ============================================
 
 function tampilkanFormNama() {
-    const area = document.getElementById("areaNamaSiswa");
-    const kode = document.getElementById("kodeInput");
-    const tombolKode = document.getElementById("btnMulai");
 
-    kode.disabled = true;
-    tombolKode.disabled = true;
+    areaNamaSiswa.innerHTML = `
 
-    area.innerHTML = `
-        <label class="nama-label" for="inputNamaSiswa">NAMA LENGKAP SISWA</label>
-        <input id="inputNamaSiswa" type="text" maxlength="100"
-            placeholder="Ketik nama lengkap" autocomplete="name">
-        <button type="button" id="btnSimpanNama" onclick="simpanNamaSiswa()">
-            💾 SIMPAN NAMA
+        <label class="label">
+            Nama Lengkap Peserta Didik
+        </label>
+
+        <input
+            type="text"
+            id="namaSiswaInput"
+            placeholder="Masukkan nama lengkap..."
+            autocomplete="name"
+        >
+
+        <button onclick="simpanNamaSiswa()">
+            SIMPAN NAMA
         </button>
-        <div id="pesanNamaSiswa" class="pesan-nama"></div>
+
+        <div class="info">
+            Silakan isi nama lengkap terlebih dahulu
+            sebelum memasukkan kode akses.
+        </div>
+
     `;
-    document.getElementById("inputNamaSiswa").focus();
+
+    kodeInput.disabled = true;
+    btnMulai.disabled = true;
+
 }
 
+
+// ============================================
+// MENAMPILKAN NAMA SISWA
+// ============================================
+
 function tampilkanNamaSiswa(nama) {
-    nama = String(nama || "").trim();
+
     if (!nama) {
         tampilkanFormNama();
         return;
     }
 
-    const area = document.getElementById("areaNamaSiswa");
-    area.innerHTML = `
-        <span class="nama-label">NAMA SISWA TERDAFTAR</span>
-        <div class="nama-terdaftar" id="namaSiswaTersimpan"></div>
-        <button type="button" class="btn-ubah" onclick="ubahNamaSiswa()">
-            ✏️ UBAH NAMA
+    areaNamaSiswa.innerHTML = `
+
+        <div class="label">
+            Nama Peserta Didik:
+        </div>
+
+        <div class="student-name">
+            ${escapeHTML(nama)}
+        </div>
+
+        <button
+            class="change-name"
+            onclick="ubahNamaSiswa()"
+        >
+            UBAH NAMA
         </button>
+
     `;
-    document.getElementById("namaSiswaTersimpan").textContent = nama;
-    document.getElementById("kodeInput").disabled = false;
-    document.getElementById("btnMulai").disabled = false;
+
+    kodeInput.disabled = false;
+    btnMulai.disabled = false;
+
 }
+
+
+// ============================================
+// MENGAMANKAN TAMPILAN NAMA
+// ============================================
+
+function escapeHTML(teks) {
+
+    return String(teks).replace(
+        /[&<>"']/g,
+        function(karakter) {
+
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[karakter];
+
+        }
+    );
+
+}
+
+
+// ============================================
+// UBAH NAMA
+// ============================================
 
 function ubahNamaSiswa() {
+
     tampilkanFormNama();
+
 }
+
+
+// ============================================
+// MENYIMPAN NAMA SISWA MELALUI ANDROID
+// ============================================
 
 function simpanNamaSiswa() {
-    const input = document.getElementById("inputNamaSiswa");
-    const tombol = document.getElementById("btnSimpanNama");
-    const pesan = document.getElementById("pesanNamaSiswa");
-    const nama = input.value.trim().replace(/\s+/g, " ");
+
+    const input =
+    document.getElementById("namaSiswaInput");
+
+    if (!input) return;
+
+    const nama = input.value.trim();
 
     if (nama.length < 3) {
-        pesan.className = "pesan-nama error";
-        pesan.textContent = "Masukkan nama lengkap dengan benar.";
-        input.focus();
+
+        tampilPesan(
+            "Nama lengkap minimal 3 karakter."
+        );
+
         return;
     }
 
-    if (!window.AndroidBridge || typeof AndroidBridge.simpanNamaSiswa !== "function") {
-        pesan.className = "pesan-nama error";
-        pesan.textContent = "Penghubung aplikasi belum aktif. Periksa JavaScript Interface Sketchware.";
+    if (
+        typeof window.AndroidBridge === "undefined" ||
+        typeof window.AndroidBridge.simpanNamaSiswa !== "function"
+    ) {
+
+        tampilPesan(
+            "Penghubung aplikasi belum aktif."
+        );
+
         return;
     }
 
-    tombol.disabled = true;
-    tombol.textContent = "⏳ MENYIMPAN NAMA...";
-    pesan.className = "pesan-nama";
-    pesan.textContent = "Mengirim nama siswa...";
-    AndroidBridge.simpanNamaSiswa(nama);
+    tampilPesan("Menyimpan nama siswa...");
+
+    window.AndroidBridge.simpanNamaSiswa(nama);
+
 }
+
+
+// ============================================
+// PESAN GAGAL SIMPAN
+// ============================================
 
 function gagalSimpanNama(pesanServer) {
-    const tombol = document.getElementById("btnSimpanNama");
-    const pesan = document.getElementById("pesanNamaSiswa");
-    if (tombol) {
-        tombol.disabled = false;
-        tombol.textContent = "💾 SIMPAN NAMA";
-    }
-    if (pesan) {
-        pesan.className = "pesan-nama error";
-        pesan.textContent = pesanServer || "Nama belum berhasil disimpan. Silakan coba kembali.";
-    }
+
+    tampilPesan(
+        pesanServer || "Nama gagal disimpan."
+    );
+
 }
+
+
+// ============================================
+// MEMERIKSA NAMA SISWA
+// ============================================
 
 function mulaiPemeriksaanNama() {
-    if (window.AndroidBridge && typeof AndroidBridge.ambilNamaSiswa === "function") {
-        AndroidBridge.ambilNamaSiswa();
-    } else {
-        const area = document.getElementById("areaNamaSiswa");
-        area.innerHTML = '<div class="pesan-nama error">Penghubung aplikasi belum aktif. Tambahkan JavaScript Interface AndroidBridge pada WebView.</div>';
-    }
-}
+
+    areaNamaSiswa.innerHTML = `
+
+        <div class="info">
+            Memeriksa nama siswa...
+        </div>
+
+    `;
+
+    kodeInput.disabled = true;
+    btnMulai.disabled = true;
 
 
-/* TAMPIL PESAN */
+    if (typeof window.AndroidBridge === "undefined") {
 
-function tampilPesan(teks, kelas) {
+        areaNamaSiswa.innerHTML = `
 
-    const message =
-        document.getElementById("message");
+            <div class="message">
+                Penghubung aplikasi belum aktif.
+                Tambahkan JavaScript Interface pada WebView.
+            </div>
 
-    message.className = `message ${kelas}`;
+        `;
 
-    message.textContent = teks;
-
-}
-
-
-/* OTOMATIS HURUF KAPITAL */
-
-document
-.getElementById("kodeInput")
-.addEventListener("input", function() {
-
-    this.value = this.value.toUpperCase();
-
-});
-
-
-/* ENTER UNTUK LOGIN */
-
-document
-.getElementById("kodeInput")
-.addEventListener("keydown", function(e) {
-
-    if(e.key === "Enter") {
-        cekKode();
+        return;
     }
 
-});
 
-
-/* STATUS INTERNET */
-
-window.addEventListener("offline", function() {
-
-    tampilPesan(
-        "⚠️ Koneksi internet terputus.",
-        "error"
-    );
-
-});
-
-window.addEventListener("online", function() {
-
-    tampilPesan(
-        "✅ Koneksi internet tersambung kembali.",
-        "success"
-    );
-
-});
-
-
-/* BLOK KLIK KANAN */
-
-document.addEventListener("contextmenu", function(e) {
-
-    e.preventDefault();
-
-});
-
-
-/* BLOK SHORTCUT INSPECT SEDERHANA */
-
-document.addEventListener("keydown", function(e) {
-
-    if(
-        e.key === "F12" ||
-        (e.ctrlKey && e.shiftKey && e.key === "I") ||
-        (e.ctrlKey && e.shiftKey && e.key === "J") ||
-        (e.ctrlKey && e.key === "U")
+    if (
+        typeof window.AndroidBridge.tesBridge !== "function"
     ) {
+
+        tampilkanFormNama();
+
+        tampilPesan(
+            "Fungsi tesBridge tidak ditemukan."
+        );
+
+        return;
+    }
+
+
+    const hasil =
+    window.AndroidBridge.tesBridge();
+
+
+    if (hasil !== "BRIDGE AKTIF") {
+
+        tampilkanFormNama();
+
+        tampilPesan(
+            "Koneksi AndroidBridge gagal."
+        );
+
+        return;
+    }
+
+
+    if (
+        typeof window.AndroidBridge.ambilNamaSiswa !== "function"
+    ) {
+
+        tampilkanFormNama();
+
+        tampilPesan(
+            "Fungsi ambilNamaSiswa tidak ditemukan."
+        );
+
+        return;
+    }
+
+
+    window.AndroidBridge.ambilNamaSiswa();
+
+}
+
+
+// ============================================
+// PESAN UMUM
+// ============================================
+
+function tampilPesan(teks) {
+
+    pesan.textContent = teks;
+
+}
+
+
+// ============================================
+// VALIDASI KODE AKSES
+// ============================================
+
+function cekKode() {
+
+    const kode = kodeInput.value.trim().toUpperCase();
+
+    if (!kode) {
+
+        tampilPesan(
+            "Silakan masukkan kode akses."
+        );
+
+        return;
+    }
+
+
+    tampilPesan("Memeriksa kode akses...");
+
+    btnMulai.disabled = true;
+
+
+    const script = document.createElement("script");
+
+    const callbackName = "kbCallback";
+
+    window[callbackName] = function(data) {
+
+        try {
+
+            script.remove();
+
+            if (data && data.status === true && data.url) {
+
+                tampilPesan("Kode berhasil. Membuka pembelajaran...");
+
+                window.location.href = data.url;
+
+            } else {
+
+                tampilPesan(
+                    data && data.pesan
+                    ? data.pesan
+                    : "Kode akses tidak valid."
+                );
+
+                btnMulai.disabled = false;
+
+            }
+
+        } catch(e) {
+
+            tampilPesan("Terjadi kesalahan.");
+
+            btnMulai.disabled = false;
+
+        }
+
+    };
+
+
+    script.onerror = function() {
+
+        tampilPesan(
+            "Gagal menghubungi server kode akses."
+        );
+
+        btnMulai.disabled = false;
+
+        script.remove();
+
+    };
+
+
+    script.src =
+        API_URL +
+        "?kode=" +
+        encodeURIComponent(kode) +
+        "&t=" +
+        Date.now() +
+        "&callback=" +
+        callbackName;
+
+    document.body.appendChild(script);
+
+}
+
+
+// ============================================
+// INPUT KODE OTOMATIS HURUF BESAR
+// ============================================
+
+kodeInput.addEventListener(
+    "input",
+    function() {
+
+        this.value = this.value.toUpperCase();
+
+    }
+);
+
+
+// ============================================
+// ENTER UNTUK LOGIN
+// ============================================
+
+kodeInput.addEventListener(
+    "keydown",
+    function(e) {
+
+        if (e.key === "Enter") {
+            cekKode();
+        }
+
+    }
+);
+
+
+// ============================================
+// STATUS INTERNET
+// ============================================
+
+window.addEventListener(
+    "offline",
+    function() {
+
+        tampilPesan(
+            "Koneksi internet terputus."
+        );
+
+    }
+);
+
+window.addEventListener(
+    "online",
+    function() {
+
+        tampilPesan("");
+
+    }
+);
+
+
+// ============================================
+// ANTI COPY
+// ============================================
+
+document.addEventListener(
+    "contextmenu",
+    function(e) {
 
         e.preventDefault();
 
     }
+);
 
-});
 
-document.addEventListener("DOMContentLoaded", function() {
-    mulaiPemeriksaanNama();
-});
+// ============================================
+// PEMERIKSAAN BRIDGE SETELAH HTML DIMUAT
+// ============================================
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        mulaiPemeriksaanNama();
+
+    }
+);
 
 </script>
 
