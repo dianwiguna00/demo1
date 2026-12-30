@@ -1272,11 +1272,20 @@ document.addEventListener("keydown", function(e) {
 
 document.addEventListener("DOMContentLoaded", function() {
 
-    console.log("HTML SIAP");
+    alert("HTML SIAP");
+
+    var area = document.getElementById("areaNamaSiswa");
+
+    if (area) {
+        area.innerHTML = `
+            <h3>TES IDENTITAS SISWA</h3>
+            <p>HTML berhasil menemukan area identitas.</p>
+        `;
+    } else {
+        alert("areaNamaSiswa TIDAK DITEMUKAN");
+    }
 
     kunciAksesKode();
-
-    mulaiPemeriksaanNama();
 
 });
 
