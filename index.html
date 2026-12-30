@@ -1035,6 +1035,26 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
 </script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
 
+    const area = document.getElementById("areaNamaSiswa");
+    const kode = document.getElementById("kodeInput");
+    const tombol = document.getElementById("btnMulai");
+
+    if (kode) kode.disabled = true;
+    if (tombol) tombol.disabled = true;
+
+    if (area) {
+        area.innerHTML = `
+            <div class="nama-label">IDENTITAS SISWA</div>
+            <div class="pesan-nama">
+                TES HTML BERHASIL DIJALANKAN
+            </div>
+        `;
+    }
+
+});
+</script>
 </body>
 </html>
